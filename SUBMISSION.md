@@ -1,10 +1,10 @@
 # Submission
 
-**Problem Number & Title:** Problem 1, High-Precision Bond Pricing Engine
-**Candidate Name:** Merlyn Agnes L
-**Institution & Roll Identifier:** Madras Institute of Technology,Anna University | 2023503001
-**GitHub Repository Link:** https://github.com/merlyn-agnes11/yubi-challenge-bond-pricing
-**Target Commit Hash:** e6fa6145368492beeae4c20a7f7d196def6a5b8c (code frozen here; the final commit differs only by this header line)
+- **Problem Number & Title:** Problem 1, High-Precision Bond Pricing Engine
+- **Candidate Name:** Merlyn Agnes L
+- **Institution & Roll Identifier:** Madras Institute of Technology, Anna University | 2023503001
+- **GitHub Repository Link:** https://github.com/merlyn-agnes11/yubi-challenge-bond-pricing
+- **Target Commit Hash:** e6fa6145368492beeae4c20a7f7d196def6a5b8c (code frozen here; the final commit differs only by this header line)
 
 ## 1. Problem Definition
 Price fixed-coupon bonds exactly (clean, dirty, accrued), recover yield from price, and report risk (duration, convexity, DV01). "Price elasticity of demand" is mentioned but no demand data is given, so I report yield elasticity of price (-modified duration x yield) and flag this as an open interpretation.
