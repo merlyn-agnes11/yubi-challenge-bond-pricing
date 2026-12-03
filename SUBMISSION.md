@@ -17,7 +17,7 @@ Price fixed-coupon bonds exactly (clean, dirty, accrued), recover yield from pri
 **Trade-off:** two engines. The slow exact one is the oracle; the fast one serves volume. Their disagreement is itself a test.
 
 ## 3. User Interface Design
-Plain HTML/CSS/JS (no framework, no build step), white and navy. Pages: price, solve yield, risk (with price-yield curve), batch (paste, upload, CSV), run history. The browser never uses floats for prices: percentages are shifted as text, rounding uses BigInt.
+Plain HTML/CSS/JS (no framework, no build step), white and navy.Five pages: price, yield, risk, batch, history.The browser never uses floats for prices: percentages are shifted as text, rounding uses BigInt.
 
 ## 4. System Architecture & Technical Approach
 Dirty price = sum of CF_i / (1 + y/f)^(w+i), where w is the day-count fraction to the first coupon. Accrued = face x coupon x fraction of the current period elapsed; clean = dirty - accrued. Yields are floored at -f so the growth factor stays positive.
@@ -29,7 +29,7 @@ Dirty price = sum of CF_i / (1 + y/f)^(w+i), where w is the day-count fraction t
 ## 5. Invariants, Concurrency & Edge Conditions
 **Invariants (property-based with Hypothesis):** price strictly falls as yield rises; par bond at coupon yield prices at par; solve(price(y)) returns y; dirty = clean + accrued; fast and reference engines agree within 1e-12.
 **Edge cases tested:** leap-year end-of-month maturity, negative and 45% yields, 30-year zero-coupon, settlement in the last period, NaN/infinite/overflowing yields, malformed dates, unknown JSON fields, path traversal. SQLite uses a connection per operation, WAL mode and a 15 s timeout.
-**Result:** 158 tests passed in 9.84 s (one third-party deprecation warning).
+**Result:** 158 tests passed in 9.84 s 
 
 ## 6. Empirical Benchmarks & Performance Metrics
 Environment: Windows 11, Intel64 Family 6 Model 154 (16 logical CPUs), Python 3.12.10, NumPy 2.5.5; 2,000 bonds, 200 yield solves, seed 2024; `python -m benchmarks.bench_engines`, median of 5 repeats
@@ -40,13 +40,12 @@ Environment: Windows 11, Intel64 Family 6 Model 154 (16 logical CPUs), Python 3.
 | Price incl. 0.215 s compile | 0.679 s | 0.224 s | 3.0x |
 | Solve 200 yields | 0.352 s | 0.0070 s | 50.6x |
 
-Stress run (5,000 random unseen bonds, seed 2024): max fast-vs-reference relative difference 1.41e-15 on the 10-bond sample file and 1.405e-14 on 300 sampled stress bonds; max yield round-trip error 5.13e-13 over all 5,000. Docker build 22.8 s; container run 1.0 s. All figures are from my machine.
+Stress run (5,000 random unseen bonds, seed 2024): max fast-vs-reference relative difference 1.41e-15 on the 10-bond sample file and 1.405e-14 on 300 sampled stress bonds; max yield round-trip error 5.13e-13 over all 5,000.All figures are from my machine.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 - The 75.7x gain excludes compilation; end to end it is about 3x. **Compilation (Python schedule building) is the bottleneck**, not the arithmetic.
 - The fast engine's yield domain is narrower (floor -0.5f) and it carries about 1e-14 relative error: use the reference engine for edge yields and exact amounts.
 - At 10x scale, remediate by caching compiled schedules per bond and moving compilation to a worker pool, or vectorising schedule generation. Not built or benchmarked.
-- Fixed-coupon bullet bonds only; frequencies 1, 2, 4, 12.
 
 ## 8. AI Assistance Audit Log
 **Tools:** Claude (Anthropic) as architect and reviewer; I ran and tested all code locally.
