@@ -1,10 +1,10 @@
 # Submission
 
 **Problem Number & Title:** Problem 1, High-Precision Bond Pricing Engine
-**Candidate Name:** Merlyn Agnes
-**Institution & Roll Identifier:** [COLLEGE NAME] | [ROLL NUMBER]
+**Candidate Name:** Merlyn Agnes L
+**Institution & Roll Identifier:** Madras Institute of Technology,Anna University | 2023503001
 **GitHub Repository Link:** https://github.com/merlyn-agnes11/yubi-challenge-bond-pricing
-**Target Commit Hash:** [SHA]
+**Target Commit Hash:** e6fa6145368492beeae4c20a7f7d196def6a5b8c (code frozen here; the final commit differs only by this header line)
 
 ## 1. Problem Definition
 Price fixed-coupon bonds exactly (clean, dirty, accrued), recover yield from price, and report risk (duration, convexity, DV01). "Price elasticity of demand" is mentioned but no demand data is given, so I report yield elasticity of price (-modified duration x yield) and flag this as an open interpretation.
@@ -32,7 +32,7 @@ Dirty price = sum of CF_i / (1 + y/f)^(w+i), where w is the day-count fraction t
 **Result:** 158 tests passed in 9.84 s (one third-party deprecation warning).
 
 ## 6. Empirical Benchmarks & Performance Metrics
-Environment: Windows 11, Intel64 Family 6 Model 154 (16 logical CPUs), Python 3.12.10, NumPy 2.5.5; 2,000 bonds, 200 yield solves, seed 2024; `python -m benchmarks.bench_engines`, first value of each three-value series.
+Environment: Windows 11, Intel64 Family 6 Model 154 (16 logical CPUs), Python 3.12.10, NumPy 2.5.5; 2,000 bonds, 200 yield solves, seed 2024; `python -m benchmarks.bench_engines`, median of 5 repeats
 
 | Task | Reference | Fast | Ratio |
 |---|---|---|---|
