@@ -1,0 +1,9 @@
+.venv
+.git
+__pycache__
+.pytest_cache
+.hypothesis
+*.db
+*.db-wal
+*.db-shm
+output
