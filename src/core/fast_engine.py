@@ -53,6 +53,8 @@ def compile_batch(items: Sequence[tuple]) -> CompiledBatch:
 
 def _growth(batch: CompiledBatch, y: np.ndarray) -> np.ndarray:
     growth = 1.0 + y / batch.freq
+    if not np.all(np.isfinite(growth)):
+        raise ValueError("a yield is too large for the fast engine (float64 overflow); use the reference engine")
     if np.any(growth <= 0):
         raise ValueError("a yield is at or below the minimum allowed for its coupon frequency")
     return growth
@@ -70,7 +72,9 @@ def price_scenarios(batch: CompiledBatch, ys) -> np.ndarray:
 
     Memory is S * n * m floats, so callers with huge S should process scenarios in chunks."""
     ys = np.asarray(ys, dtype=float)[:, None]                       # (S, 1)
-    growth = 1.0 + ys / batch.freq[None, :]                          # (S, n)
+    growth = 1.0 + ys / batch.freq[None, :] 
+    if not np.all(np.isfinite(growth)):
+        raise ValueError("a yield is too large for the fast engine (float64 overflow); use the reference engine")                         # (S, n)
     if np.any(growth <= 0):
         raise ValueError("a yield is at or below the minimum allowed for its coupon frequency")
     discount = np.exp(-batch.k[None, :, :] * np.log(growth)[:, :, None])   # (S, n, m)
