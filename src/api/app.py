@@ -1,10 +1,13 @@
 """HTTP API. Thin by design: validate, call the service layer, record the run, return JSON."""
+import json
 import logging
 import os
 import time
+from pathlib import Path
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from src.api.schemas import BatchRequest, PriceRequest, YieldRequest
 from src.core.solver import ConvergenceError
@@ -12,6 +15,9 @@ from src.services import pricing_service as svc
 from src.storage.db import Database
 
 log = logging.getLogger("yubi.api")
+ROOT = Path(__file__).resolve().parents[2]            # project root (the folder that contains src/)
+WEB_DIR = ROOT / "src" / "web"
+SAMPLE_FILE = ROOT / "data" / "sample_bonds.json"
 
 
 def create_app(db_path: str = "") -> FastAPI:
@@ -73,4 +79,13 @@ def create_app(db_path: str = "") -> FastAPI:
     def runs(limit: int = Query(20, ge=1, le=200)):
         return {"runs": db.list_runs(limit)}
 
+    @app.get("/api/sample")
+    def sample():
+        """The same sample bonds the command-line evaluation uses, so the UI can load them."""
+        if not SAMPLE_FILE.exists():
+            raise HTTPException(status_code=404, detail="sample file not found")
+        return json.loads(SAMPLE_FILE.read_text(encoding="utf-8"))
+
+    # Must be registered LAST: a mount at "/" matches everything that no route above matched.
+    app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
     return app

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bond Pricing Engine</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">B</span>
+        <div><strong>Bond Pricing</strong><small>Fixed-income engine</small></div>
+      </div>
+      <nav id="nav" aria-label="Main">
+        <a href="#/price" data-route="price">Price a bond</a>
+        <a href="#/yield" data-route="yield">Solve yield</a>
+        <a href="#/risk" data-route="risk">Risk measures</a>
+        <a href="#/batch" data-route="batch">Batch pricing</a>
+        <a href="#/history" data-route="history">Run history</a>
+      </nav>
+      <div class="side-foot" id="health"><span class="dot"></span><span>Checking API...</span></div>
+    </aside>
+    <main id="view" class="main" tabindex="-1"></main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
